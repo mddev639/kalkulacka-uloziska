@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulačka Kapacity Úložiska Kamier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div class="calculator-container">
+    <h1>Kalkulačka kapacity úložiska</h1>
+
+    <div class="input-grid"> 
+        
+        <div class="input-block">
+            <label for="typ-vypoctu">Typ vstupu</label>
+            <div class="input-row-group">
+                <select id="typ-vypoctu" class="input-full">
+                    <option value="resolution">Podľa rozlíšenia (Odporúčané)</option>
+                    <option value="bitrate">Podľa bitrate (Manuálne)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-block" id="block-rozlisenie">
+            <label for="rozlisenie">Vyberte rozlíšenie</label>
+            <div class="input-row-group">
+                <select id="rozlisenie" class="input-full">
+                    <option value="D1">D1 (4CIF)</option>
+                    <option value="720P">720P (1MP)</option>
+                    <option value="960P">960P</option>
+                    <option value="1080P">1080P (2MP)</option>
+                    <option value="3MP">3MP</option>
+                    <option value="4MP">4MP</option>
+                    <option value="5MP">5MP</option>
+                    <option value="6MP">6MP</option>
+                    <option value="8MP">8MP</option>
+                    <option value="4K">4K (8MP)</option>  
+                </select>
+            </div>
+        </div>
+
+        <div class="input-block hidden" id="block-bitrate">
+            <label for="bitrate-vstup">Zadajte Bitrate kamery (kbps)</label>
+            <div class="input-row-group">
+                <input type="number" id="bitrate-vstup" value="2048" min="1" step="64" class="input-half">
+                <span class="unit-label input-label-narrow">kbps</span>
+            </div>
+        </div>
+        
+        <div class="input-block">
+            <label for="kodek">Vyberte kompresný kodek</label>
+            <div class="input-row-group">
+                <select id="kodek" class="input-full">
+                    <option value="H.264">H.264</option>
+                    <option value="H.265">H.265</option>
+                    <option value="Smart264">Smart264</option>
+                    <option value="Smart265">Smart265</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-block">
+            <label for="kamery">Počet kamier (Kanálov)</label>
+            <div class="input-row-group">
+                <input type="number" id="kamery" value="1" min="1" class="input-full">
+                <span class="unit-label input-label-narrow">ks</span>
+            </div>
+        </div>
+
+        <div class="input-block">
+            <label for="dni">Požadovaný počet dní záznamu</label>
+            <div class="input-row-group">
+                <input type="number" id="dni" value="1" min="1" class="input-full">
+                <span class="unit-label input-label-narrow">dní</span>
+            </div>
+        </div>
+        
+        </div> 
+    
+    <hr>
+    <h2>Výsledok výpočtu úložiska</h2>
+    <div class="summary-results">
+        <p>Pre <strong id="kamery-display">1 kameru</strong> s <strong id="param-display">Rozlíšením 4K (H.264)</strong> na <strong id="dni-display">1 deň</strong>, je potrebné úložisko:</p>
+        <p>Celková kapacita: <strong id="vysledok-kapacita">0.00 GB</strong></p>
+    </div>
+    <hr>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
