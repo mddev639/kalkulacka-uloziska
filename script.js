@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '1080P':       { 'H.264': 4096, 'H.265': 2048, 'Smart264': 3072, 'Smart265': 1536 },
         '3MP':         { 'H.264': 6144, 'H.265': 3072, 'Smart264': 4608, 'Smart265': 2304 },
         '4MP':         { 'H.264': 6144, 'H.265': 3072, 'Smart264': 4608, 'Smart265': 2304 },
-        '5MP':         { 'H.264': 8192, 'H.265': 4096, 'Smart264': 6144, 'Smart265': 3072 }, // Opravený preklep H.H.265 -> H.265
+        '5MP':         { 'H.264': 8192, 'H.H.265': 4096, 'Smart264': 6144, 'Smart265': 3072 },
         '6MP':         { 'H.264': 8192, 'H.265': 4096, 'Smart264': 6144, 'Smart265': 3072 },
         '8MP':         { 'H.264': 12288, 'H.265': 6144, 'Smart264': 9216, 'Smart265': 4608 },
         '4K':          { 'H.264': 12288, 'H.265': 6144, 'Smart264': 9216, 'Smart265': 4608 }
@@ -25,6 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * Vráti správny gramatický tvar slova "kamera" na základe počtu.
      * Použité tvary: 1 kameru | 2,3,4 kamery | 0, 5+ kamier
+     * @param {number} count 
+     * @returns {string}
      */
     function getPluralCamera(count) {
         if (count === 1) return 'kameru';
@@ -35,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * Vráti správny gramatický tvar slova "deň" na základe počtu.
      * Použité tvary: na 1 deň | na 2,3,4 dni | na 0, 5+ dní
+     * @param {number} count 
+     * @returns {string}
      */
     function getPluralDay(count) {
         if (count === 1) return 'deň';
@@ -125,7 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // 2. Validácia a Výpočet
         
-        // Výpočet kapacity v GB
+        if (bitrateKbps <= 0) {
+             // Ak bitrate chýba/je nulový, nemôžeme nič vypočítať.
+        }
+
         const dahuaCelkovaKapacitaGB = bitrateKbps * DAHUA_KBPS_TO_GB_DAY * dni * kamery;
         
         // ******************************************************************
@@ -146,57 +153,19 @@ document.addEventListener('DOMContentLoaded', () => {
         // Formátovanie pre súhrn (2 desatinné miesta)
         const finalFormatKapacita = (value) => value.toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         
-        // Zobrazenie kapacity (ak sú vstupy neplatné, zobraz 0.00)
+        // Zobrazenie kapacity
         const vysledokText = (bitrateKbps <= 0 || kamery <= 0 || dni <= 0) ? 
-                             '0.00 GB' : 
-                             finalFormatKapacita(finalKapacitaNaFormatovanie) + finalVysledokText;
+                            '0.00 GB' : 
+                            finalFormatKapacita(finalKapacitaNaFormatovanie) + finalVysledokText;
 
         document.getElementById('vysledok-kapacita').innerText = vysledokText;
         
-        // Gramatická korekcia
+        // ⚠️ GRAMATICKÁ KOREKCIA TU: Aktualizácia súhrnného textu
+        // Používame nové funkcie getPluralCamera a getPluralDay
         document.getElementById('kamery-display').innerText = `${kamery} ${getPluralCamera(kamery)}`;
         document.getElementById('dni-display').innerText = `${dni} ${getPluralDay(dni)}`;
         document.getElementById('param-display').innerText = paramDisplay;
 
-        // ******************************************************************
-        // 4. Logika pre tlačidlo "Zobraziť vhodné zariadenia"
-        // ******************************************************************
-        
-        const linkContainer = document.getElementById('product-link-container');
-        const linkElement = document.getElementById('link-zariadenia');
-
-        // Overíme, či prvky existujú v HTML (pre istotu)
-        if (linkContainer && linkElement) {
-            
-            // Ak je výsledok <= 0 alebo neplatný, skryjeme tlačidlo
-            if (dahuaCelkovaKapacitaGB <= 0 || kamery <= 0 || dni <= 0) {
-                linkContainer.style.display = 'none';
-            } else {
-                linkContainer.style.display = 'block';
-                
-                // Prepočet na TB pre porovnanie s kategóriami
-                // Používame logiku: 1000 GB = 1 TB (pre konzistenciu s výpočtom vyššie)
-                const kapacitaTB = dahuaCelkovaKapacitaGB / 1000;
-                
-                let anchorId = '';
-
-                // Logika priradenia kotvy podľa vypočítanej kapacity
-                if (kapacitaTB < 10) {
-                    // Kategória: Úložisko do 10 TB
-                    anchorId = 'do-10tb';
-                } else if (kapacitaTB >= 10 && kapacitaTB <= 32) {
-                    // Kategória: Úložisko 10 TB až 32 TB
-                    anchorId = '10tb-32tb';
-                } else {
-                    // Kategória: Úložisko nad 32 TB
-                    anchorId = 'nad-32tb';
-                }
-
-                // Nastavenie odkazu na kotvu
-                // target="_parent" je nastavený priamo v HTML, tu meníme len cieľ
-                linkElement.href = "#" + anchorId;
-            }
-        }
     }
 
 });
