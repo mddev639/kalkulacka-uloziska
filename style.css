@@ -209,18 +209,3 @@ hr {
     }
 
 }
-/* Štýl pre tlačidlo Zobraziť vhodné zariadenia */
-.btn-zobrazit {
-    display: inline-block;
-    background-color: #007bff; /* Alebo vaša farba webu */
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: 600;
-    transition: background 0.3s;
-}
-
-.btn-zobrazit:hover {
-    background-color: #0056b3;
-}
