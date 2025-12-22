@@ -207,4 +207,20 @@ hr {
         flex: 1 1 100%; /* Label pod input na mobile */
         text-align: left;
     }
+
+}
+/* Štýl pre tlačidlo Zobraziť vhodné zariadenia */
+.btn-zobrazit {
+    display: inline-block;
+    background-color: #007bff; /* Alebo vaša farba webu */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-zobrazit:hover {
+    background-color: #0056b3;
 }
